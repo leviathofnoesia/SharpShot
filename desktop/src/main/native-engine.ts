@@ -1001,7 +1001,7 @@ export class NativeEngine extends EventEmitter<NativeEngineEvents> {
       .filter((binding) => {
         const result = resultById.get(binding.id)
         return binding.enabled && result?.registered !== true &&
-          (binding.accelerator === "Win+Shift+A" || binding.accelerator === "Win+Shift+D")
+          (binding.accelerator === "Win+Shift+A" || binding.accelerator === "Win+Shift+D" || binding.accelerator === "Win+Shift+S")
       })
       .map((binding) => ({ bindingId: binding.id, accelerator: binding.accelerator }))
 
@@ -1167,7 +1167,7 @@ export class NativeEngine extends EventEmitter<NativeEngineEvents> {
 
 function allowsExactHookFallback(bindings: readonly HotkeyHostBinding[]): boolean {
   return bindings.length > 0 && bindings.every((binding) =>
-    binding.accelerator === "Win+Shift+A" || binding.accelerator === "Win+Shift+D",
+    binding.accelerator === "Win+Shift+A" || binding.accelerator === "Win+Shift+D" || binding.accelerator === "Win+Shift+S",
   )
 }
 

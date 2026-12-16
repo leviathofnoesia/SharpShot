@@ -516,7 +516,7 @@ namespace SharpShot
                 {
                     failed = true;
                     string reason = allowHookFallback
-                        ? "Hook fallback is limited to Win+Shift+A and Win+Shift+D in protocol v1."
+                        ? "Hook fallback is limited to Win+Shift+A, Win+Shift+D and Win+Shift+S in protocol v1."
                         : "Windows or another app owns this shortcut (error " +
                           nativeError + ").";
                     results.Add(new HotkeyHostBindingResult(
@@ -818,7 +818,7 @@ namespace SharpShot
             get
             {
                 return Modifiers == (ModWin | ModShift) &&
-                       (VirtualKey == (uint)'A' || VirtualKey == (uint)'D');
+                       (VirtualKey == (uint)'A' || VirtualKey == (uint)'D' || VirtualKey == (uint)'S');
             }
         }
 
@@ -1195,7 +1195,7 @@ namespace SharpShot
             return "{\"v\":1,\"type\":\"ready\",\"capabilities\":{" +
                    "\"registerHotKey\":true," +
                    "\"lowLevelHookFallback\":true," +
-                   "\"hookFallbackAccelerators\":[\"Win+Shift+A\",\"Win+Shift+D\"]," +
+                   "\"hookFallbackAccelerators\":[\"Win+Shift+A\",\"Win+Shift+D\",\"Win+Shift+S\"]," +
                    "\"transactionalReplace\":true," +
                    "\"parentProcessWait\":true," +
                    "\"stdinEofShutdown\":true," +
@@ -1608,7 +1608,7 @@ namespace SharpShot
             string ready = HotkeyHostProtocol.BuildReady();
             if (ready.IndexOf("\"transactionalReplace\":true", StringComparison.Ordinal) < 0 ||
                 ready.IndexOf("\"parentProcessWait\":true", StringComparison.Ordinal) < 0 ||
-                ready.IndexOf("\"hookFallbackAccelerators\":[\"Win+Shift+A\",\"Win+Shift+D\"]",
+                ready.IndexOf("\"hookFallbackAccelerators\":[\"Win+Shift+A\",\"Win+Shift+D\",\"Win+Shift+S\"]",
                     StringComparison.Ordinal) < 0 ||
                 ready.IndexOf("\"maxBindings\":64", StringComparison.Ordinal) < 0)
                 throw new InvalidOperationException("Studio hotkey host capabilities changed.");
